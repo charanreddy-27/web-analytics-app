@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Flask Analytics Website{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h1 class="mb-4">Contact Us</h1>
+        <p class="lead mb-5">Get in touch with our team. We'd love to hear from you and discuss your project requirements.</p>
+        
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">📧 Email Us</h5>
+                        <p class="card-text">Send us an email and we'll get back to you within 24 hours.</p>
+                        <p><strong>Email:</strong> <a href="mailto:info@analyticssite.com">info@analyticssite.com</a></p>
+                        <p><strong>Support:</strong> <a href="mailto:support@analyticssite.com">support@analyticssite.com</a></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">📞 Call Us</h5>
+                        <p class="card-text">Speak directly with our team during business hours.</p>
+                        <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                        <p><strong>Hours:</strong> Mon-Fri, 9 AM - 6 PM EST</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Send us a Message</h5>
+            </div>
+            <div class="card-body">
+                <form id="contactForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="firstName" class="form-label">First Name *</label>
+                            <input type="text" class="form-control" id="firstName" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="lastName" class="form-label">Last Name *</label>
+                            <input type="text" class="form-control" id="lastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="company" class="form-label">Company/Organization</label>
+                        <input type="text" class="form-control" id="company">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Subject *</label>
+                        <select class="form-select" id="subject" required>
+                            <option value="">Select a subject...</option>
+                            <option value="web-development">Web Development</option>
+                            <option value="analytics">Analytics Solutions</option>
+                            <option value="cloud-deployment">Cloud Deployment</option>
+                            <option value="maintenance">Maintenance & Support</option>
+                            <option value="mobile-development">Mobile Development</option>
+                            <option value="consulting">Consulting & Training</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message *</label>
+                        <textarea class="form-control" id="message" rows="5" placeholder="Tell us about your project requirements..." required></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="budget" class="form-label">Project Budget</label>
+                        <select class="form-select" id="budget">
+                            <option value="">Select budget range...</option>
+                            <option value="under-5k">Under $5,000</option>
+                            <option value="5k-10k">$5,000 - $10,000</option>
+                            <option value="10k-25k">$10,000 - $25,000</option>
+                            <option value="25k-50k">$25,000 - $50,000</option>
+                            <option value="over-50k">Over $50,000</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="newsletter">
+                        <label class="form-check-label" for="newsletter">
+                            Subscribe to our newsletter for updates and tips
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+                </form>
+                
+                <div id="formMessage" class="mt-3" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="text-center">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <strong>🏢</strong>
+                    </div>
+                    <h6 class="mt-2">Office</h6>
+                    <p class="text-muted small">
+                        123 Tech Street<br>
+                        Innovation District<br>
+                        San Francisco, CA 94105
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="text-center">
+                    <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <strong>⏰</strong>
+                    </div>
+                    <h6 class="mt-2">Business Hours</h6>
+                    <p class="text-muted small">
+                        Monday - Friday<br>
+                        9:00 AM - 6:00 PM EST<br>
+                        Emergency support 24/7
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="text-center">
+                    <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <strong>🌐</strong>
+                    </div>
+                    <h6 class="mt-2">Follow Us</h6>
+                    <p class="text-muted small">
+                        <a href="#" class="text-decoration-none">LinkedIn</a> |
+                        <a href="#" class="text-decoration-none">Twitter</a> |
+                        <a href="#" class="text-decoration-none">GitHub</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info">
+            <h5 class="alert-heading">Response Time</h5>
+            <p>We typically respond to all inquiries within 24 hours during business days. For urgent matters, please call our direct line.</p>
+            <hr>
+            <p class="mb-0">Looking for support with an existing project? Visit our <a href="{{ url_for('services') }}" class="alert-link">Services page</a> for more information.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Simple form validation and submission simulation
+    const formMessage = document.getElementById('formMessage');
+    
+    // Get form data
+    const firstName = document.getElementById('firstName').value;
+    const lastName = document.getElementById('lastName').value;
+    const email = document.getElementById('email').value;
+    const subject = document.getElementById('subject').value;
+    const message = document.getElementById('message').value;
+    
+    if (!firstName || !lastName || !email || !subject || !message) {
+        formMessage.className = 'alert alert-danger';
+        formMessage.innerHTML = 'Please fill in all required fields.';
+        formMessage.style.display = 'block';
+        return;
+    }
+    
+    // Simulate form submission
+    setTimeout(function() {
+        formMessage.className = 'alert alert-success';
+        formMessage.innerHTML = '<strong>Thank you!</strong> Your message has been sent successfully. We\'ll get back to you within 24 hours.';
+        formMessage.style.display = 'block';
+        
+        // Reset form
+        document.getElementById('contactForm').reset();
+        
+        // Track form submission (custom analytics)
+        console.log('Contact form submitted:', { firstName, lastName, email, subject });
+    }, 1000);
+});
+</script>
+{% endblock %}

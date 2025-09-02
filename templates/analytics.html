@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics Dashboard - Flask Analytics Website{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">📊 Analytics Dashboard</h1>
+        <p class="lead mb-4">Real-time website analytics and user behavior insights.</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title">Total Page Views</h6>
+                        <h2 class="mb-0">{{ data.total_views }}</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-eye fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title">Bounce Rate</h6>
+                        <h2 class="mb-0">{{ data.bounce_rate }}%</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-chart-line fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title">Avg. Session</h6>
+                        <h2 class="mb-0">{{ data.avg_duration }}<small>min</small></h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-clock fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-dark">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title">Popular Pages</h6>
+                        <h2 class="mb-0">{{ data.popular_pages|length }}</h2>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-star fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">📈 Most Visited Pages</h5>
+            </div>
+            <div class="card-body">
+                {% if data.popular_pages %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Page</th>
+                                    <th>Views</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for page in data.popular_pages %}
+                                <tr>
+                                    <td>
+                                        <span class="badge bg-primary">{{ loop.index }}</span>
+                                    </td>
+                                    <td>
+                                        <strong>{{ page.page }}</strong>
+                                    </td>
+                                    <td>{{ page.views }}</td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            {% set percentage = (page.views / data.total_views * 100) if data.total_views > 0 else 0 %}
+                                            <div class="progress-bar" role="progressbar" 
+                                                 style="width: {{ percentage }}%"
+                                                 aria-valuenow="{{ percentage }}" 
+                                                 aria-valuemin="0" 
+                                                 aria-valuemax="100">
+                                                {{ "%.1f"|format(percentage) }}%
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-muted">No page view data available yet. Start browsing the site to see analytics!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">📊 Quick Stats</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6>Bounce Rate Analysis</h6>
+                    {% if data.bounce_rate <= 25 %}
+                        <div class="alert alert-success py-2">
+                            <small><strong>Excellent!</strong> Very low bounce rate.</small>
+                        </div>
+                    {% elif data.bounce_rate <= 50 %}
+                        <div class="alert alert-info py-2">
+                            <small><strong>Good</strong> bounce rate for most websites.</small>
+                        </div>
+                    {% elif data.bounce_rate <= 75 %}
+                        <div class="alert alert-warning py-2">
+                            <small><strong>Average</strong> - room for improvement.</small>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-danger py-2">
+                            <small><strong>High</strong> bounce rate - needs attention.</small>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3">
+                    <h6>Session Duration</h6>
+                    {% if data.avg_duration >= 5 %}
+                        <div class="alert alert-success py-2">
+                            <small><strong>Great!</strong> Users are engaged.</small>
+                        </div>
+                    {% elif data.avg_duration >= 2 %}
+                        <div class="alert alert-info py-2">
+                            <small><strong>Good</strong> user engagement.</small>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning py-2">
+                            <small><strong>Low</strong> engagement - consider content improvements.</small>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3">
+                    <h6>Data Collection</h6>
+                    <p class="small text-muted">
+                        This analytics system tracks:
+                    </p>
+                    <ul class="small text-muted">
+                        <li>Page views and sessions</li>
+                        <li>User behavior patterns</li>
+                        <li>Session duration</li>
+                        <li>Popular content</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">🔄 Real-time Data</h5>
+                <button class="btn btn-sm btn-outline-primary" onclick="refreshData()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h6>Total Sessions</h6>
+                        <p class="h4 text-primary" id="totalSessions">Loading...</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h6>Active Now</h6>
+                        <p class="h4 text-success" id="activeNow">1</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h6>Pages/Session</h6>
+                        <p class="h4 text-info" id="pagesPerSession">Loading...</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h6>Data Updated</h6>
+                        <p class="h6 text-muted" id="lastUpdated">Just now</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info mt-4">
+    <h5 class="alert-heading">📝 About This Analytics System</h5>
+    <p>This custom analytics solution provides real-time insights into website performance and user behavior. Key features include:</p>
+    <div class="row">
+        <div class="col-md-6">
+            <ul class="mb-0">
+                <li>Real-time page view tracking</li>
+                <li>Session-based user analytics</li>
+                <li>Bounce rate calculations</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <ul class="mb-0">
+                <li>Popular content identification</li>
+                <li>User engagement metrics</li>
+                <li>SQLite database storage</li>
+            </ul>
+        </div>
+    </div>
+    <hr>
+    <p class="mb-0">
+        <strong>Note:</strong> This is a demonstration of custom analytics. For production use, consider integrating with 
+        <a href="#" class="alert-link">Google Analytics 4</a> for more comprehensive tracking and features.
+    </p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function refreshData() {
+    // Simulate data refresh
+    fetch('/api/analytics')
+        .then(response => response.json())
+        .then(data => {
+            // Update stats (in a real app, you'd update the display with new data)
+            document.getElementById('lastUpdated').textContent = new Date().toLocaleString();
+            console.log('Analytics data refreshed:', data);
+            
+            // Show success message
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-success alert-dismissible fade show mt-3';
+            alertDiv.innerHTML = `
+                <strong>Data refreshed!</strong> Analytics updated successfully.
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.querySelector('.card-body').appendChild(alertDiv);
+            
+            // Auto dismiss after 3 seconds
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.remove();
+                }
+            }, 3000);
+        })
+        .catch(error => {
+            console.error('Error refreshing data:', error);
+        });
+}
+
+// Simulate real-time updates
+setInterval(function() {
+    document.getElementById('lastUpdated').textContent = new Date().toLocaleString();
+}, 30000); // Update every 30 seconds
+
+// Calculate and display additional metrics on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Simulate total sessions calculation
+    const totalViews = {{ data.total_views }};
+    const estimatedSessions = Math.max(1, Math.round(totalViews * 0.7)); // Rough estimate
+    document.getElementById('totalSessions').textContent = estimatedSessions;
+    
+    // Calculate pages per session
+    const pagesPerSession = totalViews > 0 ? (totalViews / estimatedSessions).toFixed(1) : '0.0';
+    document.getElementById('pagesPerSession').textContent = pagesPerSession;
+});
+</script>
+{% endblock %}

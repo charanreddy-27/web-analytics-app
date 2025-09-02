@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Flask Analytics Website{% endblock %}
+
+{% block content %}
+<div class="hero-section bg-primary text-white p-5 rounded mb-4">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h1 class="display-4">Welcome to Our Analytics-Enabled Website</h1>
+            <p class="lead">This is a Flask-based website with built-in analytics tracking and dashboard.</p>
+            <div class="alert alert-info d-inline-block">
+                <i class="bi bi-info-circle"></i>
+                <strong>This site is analytics-enabled.</strong> We track page views, sessions, and user behavior.
+            </div>
+        </div>
+        <div class="col-lg-4 text-center">
+            <div class="bg-white text-dark p-3 rounded">
+                <h3>📊</h3>
+                <h5>Real-time Analytics</h5>
+                <p class="mb-0">Check our <a href="{{ url_for('analytics') }}" class="text-primary">Analytics Dashboard</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">🏢 About Us</h5>
+                <p class="card-text">Learn more about our company, mission, and values. Discover what makes us unique in the industry.</p>
+                <a href="{{ url_for('about') }}" class="btn btn-outline-primary">Learn More</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">⚙️ Our Services</h5>
+                <p class="card-text">Explore our comprehensive range of services designed to meet your business needs and drive growth.</p>
+                <a href="{{ url_for('services') }}" class="btn btn-outline-primary">View Services</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">📞 Contact Us</h5>
+                <p class="card-text">Get in touch with our team. We're here to help and answer any questions you may have.</p>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline-primary">Contact</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <h2>Features of This Website</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">📈 Custom Analytics Dashboard</li>
+                    <li class="list-group-item">🎯 Page View Tracking</li>
+                    <li class="list-group-item">⏱️ Session Duration Monitoring</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">📊 Bounce Rate Analysis</li>
+                    <li class="list-group-item">🔝 Popular Pages Ranking</li>
+                    <li class="list-group-item">🌐 Ready for Production Deployment</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-success mt-4">
+    <h4 class="alert-heading">Analytics Features:</h4>
+    <p>This website includes a comprehensive analytics system that tracks:</p>
+    <hr>
+    <ul class="mb-0">
+        <li>Real-time page views and user sessions</li>
+        <li>Bounce rate calculations</li>
+        <li>Average session duration</li>
+        <li>Most popular pages ranking</li>
+    </ul>
+    <p class="mt-2 mb-0">Visit the <a href="{{ url_for('analytics') }}" class="alert-link">Analytics Dashboard</a> to see live data!</p>
+</div>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - Flask Analytics Website{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h1 class="mb-4">About Our Company</h1>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">Our Story</h3>
+                <p class="card-text">
+                    We are a forward-thinking technology company dedicated to creating innovative web solutions 
+                    that help businesses thrive in the digital age. Founded with the vision of making analytics 
+                    accessible and actionable, we specialize in building data-driven web applications.
+                </p>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">🎯 Our Mission</h5>
+                        <p class="card-text">
+                            To empower businesses with intelligent web solutions that provide meaningful 
+                            insights through advanced analytics and user-friendly interfaces.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">👁️ Our Vision</h5>
+                        <p class="card-text">
+                            To be the leading provider of analytics-enabled web platforms that help 
+                            organizations make data-driven decisions with confidence.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3>Our Values</h3>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="text-center">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <strong>🚀</strong>
+                    </div>
+                    <h5 class="mt-2">Innovation</h5>
+                    <p class="text-muted">Constantly pushing boundaries to deliver cutting-edge solutions.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="text-center">
+                    <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <strong>🤝</strong>
+                    </div>
+                    <h5 class="mt-2">Integrity</h5>
+                    <p class="text-muted">Building trust through transparency and ethical practices.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="text-center">
+                    <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <strong>💡</strong>
+                    </div>
+                    <h5 class="mt-2">Excellence</h5>
+                    <p class="text-muted">Striving for perfection in every project we undertake.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h3 class="card-title">Why Choose Us?</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">✅ <strong>Expert Team:</strong> Skilled developers and analysts</li>
+                            <li class="mb-2">✅ <strong>Custom Solutions:</strong> Tailored to your specific needs</li>
+                            <li class="mb-2">✅ <strong>Scalable Architecture:</strong> Grows with your business</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">✅ <strong>Real-time Analytics:</strong> Live data insights</li>
+                            <li class="mb-2">✅ <strong>24/7 Support:</strong> Always here when you need us</li>
+                            <li class="mb-2">✅ <strong>Proven Track Record:</strong> Successful projects delivered</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-primary mt-4">
+            <h4 class="alert-heading">Ready to Work Together?</h4>
+            <p>We'd love to hear about your project and discuss how we can help you achieve your goals.</p>
+            <hr>
+            <p class="mb-0">
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Get in Touch</a>
+                <a href="{{ url_for('services') }}" class="btn btn-outline-primary ms-2">View Our Services</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
